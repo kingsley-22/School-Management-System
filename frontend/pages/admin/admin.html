@@ -1,0 +1,779 @@
+
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#102347">
+    <title>Ifexa Academy | School Management Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="../../css/admin.css">
+    </head>
+
+    <body>
+    <div class="app-shell">
+
+   <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+    <aside class="Sidebar" id="Sidebar">
+
+    <button type="button" class="sidebar-close" id="sidebarClose" onclick="closeSidebar()" aria-label="Close sidebar">
+    <i class="fa-solid fa-xmark"></i>
+    </button>
+
+    <div class="logo">
+    <a class="brand" href="../home/home.html">
+    <img src="../../images/Top_Left-removebg-preview.png" alt="IFEXA Academy Logo">
+    </a>
+    </div>
+
+    <div class="logo-badge">
+    <small>Learn. Grow. Succeed.</small>
+    </div>
+
+    <p class="nav-label">WORKSPACE</p>
+
+    <nav class="side-nav">
+
+    <a href="#dashboard" class="active">
+    <i class="fa-solid fa-house"></i>
+    <span>Dashboard</span>
+    </a>
+
+    <a href="#studentManagement">
+    <i class="fa-solid fa-user-graduate"></i>
+    <span>Students</span>
+    </a>
+
+    <a href="#instructorManagement">
+    <i class="fa-solid fa-chalkboard-user"></i>
+    <span>Instructors</span>
+    </a>
+
+    <a href="admin.html">
+    <i class="fa-solid fa-user-shield"></i>
+    <span>Admin profile</span>
+    </a>
+
+    <a href="../courses/Course.html">
+    <i class="fa-solid fa-book-open"></i>
+    <span>Courses</span>
+    </a>
+
+    <a href="../announcements/announcement.html">
+    <i class="fa-regular fa-bell"></i>
+    <span>Announcements</span>
+    </a>
+
+    </nav>
+
+    <div class="sidebar-help">
+    <span class="help-icon"><i class="fa-regular fa-circle-question"></i></span>
+    <strong>Need help?</strong>
+    <p>Manage your school workspace with ease.</p>
+    <a href="mailto:ifexatechnologies@gmail.com">
+    Contact support <i class="fa-solid fa-arrow-up-right-from-square"></i>
+    </a>
+    </div>
+
+    <div class="Sidebar_down">
+    <a href="#" onclick="logout(event)">
+    <i class="fa-solid fa-arrow-right-from-bracket"></i>
+    <span>Log out</span>
+    </a>
+    </div>
+
+    <div class="sidebar-footer">© <span id="currentYear"></span> Ifexa Academy</div>
+
+    </aside>
+
+    <main class="main-content" id="dashboard">
+
+    <header class="topbar">
+
+    <div class="topbar-left">
+    <button
+    class="Hamburger"
+    id="hamburger"
+    type="button"
+    aria-expanded="false"
+    onclick="HamButton()"
+    aria-label="Toggle navigation"
+    aria-controls="Sidebar"
+    aria-expanded="false"
+>
+    <i class="fa-solid fa-bars"></i>
+</button>
+
+    <div class="breadcrumb">
+    <span>Workspace</span>
+    <i class="fa-solid fa-chevron-right"></i>
+    <strong>Dashboard</strong>
+    </div>
+    </div>
+
+    <div class="topbar-actions">
+
+   
+    <div class="profile-wrap">
+
+    <button class="Admin_Profile" id="profileToggle" type="button" onclick="toggleProfile()" aria-expanded="false" aria-controls="Bot">
+    <img id="showAdmin" src="https://placehold.co/100x100/e8eef8/17366b?text=AD" alt="Admin">
+
+    <span class="Admin_Details">
+    <strong id="topAdminName">Administrator</strong>
+    <small><i class="fa-solid fa-circle"></i> Online</small>
+    </span>
+
+    <i class="fa-solid fa-chevron-down profile-chevron"></i>
+    </button>
+
+    <section class="Bot" id="Bot">
+
+    <div class="profile-card-head">
+    <img id="showImage" src="https://placehold.co/100x100/e8eef8/17366b?text=AD" alt="Admin">
+    <h2 id="showName">Admin Name</h2>
+    <p id="showRole">Administration</p>
+    </div>
+
+    <div class="info">
+    <p><strong>Email</strong><span id="showEmail">---</span></p>
+    <p><strong>Phone</strong><span id="showPhone">---</span></p>
+    <p><strong>Department</strong><span id="showDepartment">---</span></p>
+    <p><strong>Username</strong><span id="showUsername">---</span></p>
+    <p><strong>Bio</strong><span id="showBio">---</span></p>
+    </div>
+
+    <button class="Save" type="button" onclick="Editprofile()">
+    <i class="fa-solid fa-pen-to-square"></i> Edit profile
+    </button>
+
+    </section>
+    </div>
+    </div>
+    </header>
+
+    <section class="page-heading">
+
+    <div>
+    <p class="eyebrow">OVERVIEW</p>
+    <h1>Dashboard</h1>
+    <p class="welcome-line">
+    Welcome back, <strong id="userFullName">Administrator</strong>!
+    Here's what's happening at your school.
+    </p>
+    </div>
+
+    <div class="heading-date">
+    <i class="fa-regular fa-calendar"></i>
+    <span id="todayDate"></span>
+    </div>
+
+    </section>
+
+    <section class="quick-banner">
+
+    <div class="banner-copy">
+    <span class="banner-kicker">YOUR SCHOOL AT A GLANCE</span>
+    <h2>Make every school day count.</h2>
+    <p>
+    Review student records, manage instructors, monitor approvals,
+    and keep your school community moving forward.
+    </p>
+    <a href="#studentManagement" class="banner-link">
+    Manage students <i class="fa-solid fa-arrow-right"></i>
+    </a>
+    </div>
+
+    <div class="banner-art">
+    <i class="fa-solid fa-graduation-cap"></i>
+    </div>
+
+    </section>
+
+    <section class="stats-section">
+
+    <div class="section-heading">
+    <div>
+    <h2>School overview</h2>
+    <p>A quick summary of your school records</p>
+    </div>
+
+    <span class="live-label"><span></span> Live totals</span>
+    </div>
+
+    <div class="Card_container">
+
+    <article class="stat-card">
+    <div class="stat-top">
+    <span class="stat-icon"><i class="fa-solid fa-user-graduate"></i></span>
+    <span class="stat-tag">Students</span>
+    </div>
+    <p class="stat-label">Total students</p>
+    <h3 id="totalStudents">0</h3>
+    <p class="stat-foot">Registered student records</p>
+    </article>
+
+    <article class="stat-card">
+    <div class="stat-top">
+    <span class="stat-icon"><i class="fa-solid fa-chalkboard-user"></i></span>
+    <span class="stat-tag">Teaching</span>
+    </div>
+    <p class="stat-label">Total instructors</p>
+    <h3 id="totalInstructors">0</h3>
+    <p class="stat-foot">Registered instructor records</p>
+    </article>
+
+    <article class="stat-card">
+    <div class="stat-top">
+    <span class="stat-icon"><i class="fa-solid fa-book-open"></i></span>
+    <span class="stat-tag">Learning</span>
+    </div>
+    <p class="stat-label">Total courses</p>
+    <h3 id="totalCourses">0</h3>
+    <p class="stat-foot">Published course records</p>
+    </article>
+
+    <article class="stat-card">
+    <div class="stat-top">
+    <span class="stat-icon"><i class="fa-solid fa-hourglass-half"></i></span>
+    <span class="stat-tag">Action needed</span>
+    </div>
+    <p class="stat-label">Pending approvals</p>
+    <h3 id="totalPending">0</h3>
+    <p class="stat-foot">Students awaiting review</p>
+    </article>
+
+    </div>
+    </section>
+
+    <!-- STUDENT MANAGEMENT -->
+
+    <section class="MANAGE" id="studentManagement">
+
+    <div class="section-heading management-heading">
+    <div>
+    <h2>Student management</h2>
+    <p>Add, review, and manage student records in one place.</p>
+    </div>
+    </div>
+
+    <div class="Student_form panel">
+
+    <div class="panel-heading">
+    <span class="panel-icon"><i class="fa-solid fa-user-plus"></i></span>
+    <div>
+    <h3>Add a student</h3>
+    <p>Enter the student's details below to create a record.</p>
+    </div>
+    </div>
+
+    <form class="Add_student" id="Add_student">
+
+    <label>
+    Full name
+    <input type="text" id="inputName" placeholder="e.g. Chika Okafor" required>
+    </label>
+
+    <label>
+    Email address
+    <input type="email" id="inputEmail" placeholder="student@example.com" required>
+    </label>
+
+    <label>
+    Phone number
+    <input type="tel" id="inputPhoneNumber" placeholder="+234 800 000 0000" required>
+    </label>
+
+    <label>
+    Department
+    <input type="text" id="inputDepartment" placeholder="e.g. Computer Science" required>
+    </label>
+
+    <label>
+    Username
+    <input type="text" id="inputUsername" placeholder="e.g. chika.okafor" required>
+    </label>
+
+    <label>
+    Assign course (optional)
+    <select id="inputStudentCourse">
+    <option value="">Select a course (optional)</option>
+    <option value="CSC-101">Full-Stack Web Development</option>
+    <option value="CSC-102">Frontend Engineering with React &amp; Next.js</option>
+    <option value="CSC-103">Backend Engineering with Python &amp; Django</option>
+    <option value="CSC-104">JavaScript &amp; TypeScript Mastery</option>
+    <option value="CSC-105">UI/UX Product Design &amp; Prototyping</option>
+    <option value="CSC-106">Data Science &amp; Machine Learning</option>
+    <option value="CSC-107">Artificial Intelligence &amp; Deep Learning</option>
+    <option value="CSC-108">Cybersecurity &amp; Ethical Hacking</option>
+    <option value="CSC-109">Cloud Computing with AWS &amp; Azure</option>
+    <option value="CSC-110">DevOps, CI/CD, Docker &amp; Kubernetes</option>
+    <option value="CSC-111">Mobile App Development with Flutter &amp; Dart</option>
+    <option value="CSC-112">React Native Mobile App Engineering</option>
+    <option value="CSC-113">Database Engineering, SQL &amp; PostgreSQL</option>
+    <option value="CSC-114">Data Analytics with Python, SQL &amp; Power BI</option>
+    <option value="CSC-115">Blockchain &amp; Web3 Smart Contract Development</option>
+    <option value="CSC-116">Software Engineering &amp; System Design</option>
+    <option value="CSC-117">Node.js, Express &amp; Microservices API Development</option>
+    <option value="CSC-118">Quality Assurance (QA) &amp; Automated Software Testing</option>
+    <option value="CSC-119">Linux Server Administration &amp; Bash Scripting</option>
+    <option value="CSC-120">Tech Product Management &amp; Agile Delivery</option>
+    </select>
+    </label>
+
+    <div class="form-submit">
+    <button type="submit" class="add">
+    <i class="fa-solid fa-plus"></i> Add student
+    </button>
+    </div>
+
+    </form>
+    </div>
+
+    <div class="Student_form panel" id="assignCoursePanel">
+
+    <div class="panel-heading">
+    <span class="panel-icon"><i class="fa-solid fa-book-open"></i></span>
+    <div>
+    <h3>Assign course to student</h3>
+    <p>Select a student and a course to enroll the student in that course.</p>
+    </div>
+    </div>
+
+    <form class="Add_student" id="Assign_course">
+
+    <label>
+    Select student
+    <select id="assignStudentSelect" required>
+    <option value="">Select a student...</option>
+    </select>
+    </label>
+
+    <label>
+    Select course
+    <select id="assignCourseSelect" required>
+    <option value="">Select a course...</option>
+    <option value="CSC-101">Full-Stack Web Development</option>
+    <option value="CSC-102">Frontend Engineering with React &amp; Next.js</option>
+    <option value="CSC-103">Backend Engineering with Python &amp; Django</option>
+    <option value="CSC-104">JavaScript &amp; TypeScript Mastery</option>
+    <option value="CSC-105">UI/UX Product Design &amp; Prototyping</option>
+    <option value="CSC-106">Data Science &amp; Machine Learning</option>
+    <option value="CSC-107">Artificial Intelligence &amp; Deep Learning</option>
+    <option value="CSC-108">Cybersecurity &amp; Ethical Hacking</option>
+    <option value="CSC-109">Cloud Computing with AWS &amp; Azure</option>
+    <option value="CSC-110">DevOps, CI/CD, Docker &amp; Kubernetes</option>
+    <option value="CSC-111">Mobile App Development with Flutter &amp; Dart</option>
+    <option value="CSC-112">React Native Mobile App Engineering</option>
+    <option value="CSC-113">Database Engineering, SQL &amp; PostgreSQL</option>
+    <option value="CSC-114">Data Analytics with Python, SQL &amp; Power BI</option>
+    <option value="CSC-115">Blockchain &amp; Web3 Smart Contract Development</option>
+    <option value="CSC-116">Software Engineering &amp; System Design</option>
+    <option value="CSC-117">Node.js, Express &amp; Microservices API Development</option>
+    <option value="CSC-118">Quality Assurance (QA) &amp; Automated Software Testing</option>
+    <option value="CSC-119">Linux Server Administration &amp; Bash Scripting</option>
+    <option value="CSC-120">Tech Product Management &amp; Agile Delivery</option>
+    </select>
+    </label>
+
+    <div class="form-submit">
+    <button type="submit" class="add">
+    <i class="fa-solid fa-check"></i> Assign course
+    </button>
+    </div>
+
+    </form>
+    </div>
+
+    <div class="Student_record panel">
+
+    <div class="records-heading">
+    <div>
+    <h3>Student records</h3>
+    <p>Each student receives a unique Student ID.</p>
+    </div>
+
+    <div class="record-tools">
+
+    <label class="search-box">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <input id="studentSearch" type="search" placeholder="Search students...">
+    </label>
+
+    <select id="statusFilter">
+    <option value="all">All statuses</option>
+    <option value="Pending">Pending</option>
+    <option value="Approved">Approved</option>
+    </select>
+
+    </div>
+    </div>
+
+    <div class="table-wrap">
+    <table>
+    <thead>
+    <tr>
+    <th>Student ID</th>
+    <th>Student</th>
+    <th>Email</th>
+    <th>Phone</th>
+    <th>Department</th>
+    <th>Assigned Courses</th>
+    <th>Username</th>
+    <th>Status</th>
+    <th>Actions</th>
+    </tr>
+    </thead>
+    <tbody id="studentList"></tbody>
+    </table>
+    </div>
+
+    <div class="table-footer">
+    <span id="recordCount">Showing 0 students</span>
+    </div>
+
+    </div>
+    </section>
+
+    <!-- INSTRUCTOR MANAGEMENT -->
+
+    <section class="MANAGE" id="instructorManagement">
+
+    <div class="section-heading management-heading">
+    <div>
+    <h2>Instructor management</h2>
+    <p>Add, review, and manage your teaching staff.</p>
+    </div>
+
+    </div>
+
+    <div class="Student_form panel">
+
+    <div class="panel-heading">
+    <span class="panel-icon"><i class="fa-solid fa-chalkboard-user"></i></span>
+    <div>
+    <h3>Add an instructor</h3>
+    <p>Register a new instructor and assign a unique ID.</p>
+    </div>
+    </div>
+
+    <form class="Add_student" id="Add_instructor">
+
+    <label>
+    First name
+    <input id="instructorFirstName" type="text" placeholder="e.g. Daniel" required>
+    </label>
+
+    <label>
+    Last name
+    <input id="instructorLastName" type="text" placeholder="e.g. Okoro" required>
+    </label>
+
+    <label>
+    Email address
+    <input id="instructorEmail" type="email" placeholder="instructor@example.com" required>
+    </label>
+
+    <label>
+    Phone number
+    <input id="instructorPhone" type="tel" placeholder="+234 800 000 0000" required>
+    </label>
+
+    <label>
+    Specialization
+    <input id="instructorSpecialization" type="text" placeholder="e.g. Web Development" required>
+    </label>
+
+    <label>
+    Password
+    <input id="instructorPassword" type="password" minlength="8" placeholder="At least 8 characters" required>
+    </label>
+
+    <label>
+    Confirm password
+    <input id="instructorConfirmPassword" type="password" minlength="8" placeholder="Re-enter password" required>
+    </label>
+
+    <label>
+    Assign course (optional)
+    <select id="instructorCourseSelect">
+    <option value="">Select a course (optional)</option>
+    <option value="CSC-101">Full-Stack Web Development</option>
+    <option value="CSC-102">Frontend Engineering with React &amp; Next.js</option>
+    <option value="CSC-103">Backend Engineering with Python &amp; Django</option>
+    <option value="CSC-104">JavaScript &amp; TypeScript Mastery</option>
+    <option value="CSC-105">UI/UX Product Design &amp; Prototyping</option>
+    <option value="CSC-106">Data Science &amp; Machine Learning</option>
+    <option value="CSC-107">Artificial Intelligence &amp; Deep Learning</option>
+    <option value="CSC-108">Cybersecurity &amp; Ethical Hacking</option>
+    <option value="CSC-109">Cloud Computing with AWS &amp; Azure</option>
+    <option value="CSC-110">DevOps, CI/CD, Docker &amp; Kubernetes</option>
+    <option value="CSC-111">Mobile App Development with Flutter &amp; Dart</option>
+    <option value="CSC-112">React Native Mobile App Engineering</option>
+    <option value="CSC-113">Database Engineering, SQL &amp; PostgreSQL</option>
+    <option value="CSC-114">Data Analytics with Python, SQL &amp; Power BI</option>
+    <option value="CSC-115">Blockchain &amp; Web3 Smart Contract Development</option>
+    <option value="CSC-116">Software Engineering &amp; System Design</option>
+    <option value="CSC-117">Node.js, Express &amp; Microservices API Development</option>
+    <option value="CSC-118">Quality Assurance (QA) &amp; Automated Software Testing</option>
+    <option value="CSC-119">Linux Server Administration &amp; Bash Scripting</option>
+    <option value="CSC-120">Tech Product Management &amp; Agile Delivery</option>
+    </select>
+    </label>
+
+    <div class="form-submit">
+    <button type="submit" class="add">
+    <i class="fa-solid fa-plus"></i> Add instructor
+    </button>
+    </div>
+
+    </form>
+    </div>
+
+    <div class="Student_form panel" id="assignInstructorPanel">
+
+    <div class="panel-heading">
+    <span class="panel-icon"><i class="fa-solid fa-chalkboard-user"></i></span>
+    <div>
+    <h3>Assign instructor to course</h3>
+    <p>Select an instructor and a course to place that instructor in charge of the course.</p>
+    </div>
+    </div>
+
+    <form class="Add_student" id="Assign_instructor_course">
+
+    <label>
+    Select instructor
+    <select id="assignInstructorSelect" required>
+    <option value="">Select an instructor...</option>
+    </select>
+    </label>
+
+    <label>
+    Select course
+    <select id="assignInstructorCourseSelect" required>
+    <option value="">Select a course...</option>
+    <option value="CSC-101">Full-Stack Web Development</option>
+    <option value="CSC-102">Frontend Engineering with React &amp; Next.js</option>
+    <option value="CSC-103">Backend Engineering with Python &amp; Django</option>
+    <option value="CSC-104">JavaScript &amp; TypeScript Mastery</option>
+    <option value="CSC-105">UI/UX Product Design &amp; Prototyping</option>
+    <option value="CSC-106">Data Science &amp; Machine Learning</option>
+    <option value="CSC-107">Artificial Intelligence &amp; Deep Learning</option>
+    <option value="CSC-108">Cybersecurity &amp; Ethical Hacking</option>
+    <option value="CSC-109">Cloud Computing with AWS &amp; Azure</option>
+    <option value="CSC-110">DevOps, CI/CD, Docker &amp; Kubernetes</option>
+    <option value="CSC-111">Mobile App Development with Flutter &amp; Dart</option>
+    <option value="CSC-112">React Native Mobile App Engineering</option>
+    <option value="CSC-113">Database Engineering, SQL &amp; PostgreSQL</option>
+    <option value="CSC-114">Data Analytics with Python, SQL &amp; Power BI</option>
+    <option value="CSC-115">Blockchain &amp; Web3 Smart Contract Development</option>
+    <option value="CSC-116">Software Engineering &amp; System Design</option>
+    <option value="CSC-117">Node.js, Express &amp; Microservices API Development</option>
+    <option value="CSC-118">Quality Assurance (QA) &amp; Automated Software Testing</option>
+    <option value="CSC-119">Linux Server Administration &amp; Bash Scripting</option>
+    <option value="CSC-120">Tech Product Management &amp; Agile Delivery</option>
+    </select>
+    </label>
+
+    <div class="form-submit">
+    <button type="submit" class="add">
+    <i class="fa-solid fa-check"></i> Assign instructor
+    </button>
+    </div>
+
+    </form>
+    </div>
+
+    <div class="Student_record panel">
+
+    <div class="records-heading">
+    <div>
+    <h3>Instructor records</h3>
+    <p>Each instructor receives a unique Instructor ID.</p>
+    </div>
+
+    <div class="record-tools">
+    <label class="search-box">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <input id="instructorSearch" type="search" placeholder="Search instructors...">
+    </label>
+    </div>
+    </div>
+
+    <div class="table-wrap">
+    <table>
+    <thead>
+    <tr>
+    <th>Instructor ID</th>
+    <th>Name</th>
+    <th>Email</th>
+    <th>Phone</th>
+    <th>Department</th>
+    <th>Specialization</th>
+    <th>Assigned Courses</th>
+    <th>Username</th>
+    <th>Actions</th>
+    </tr>
+    </thead>
+    <tbody id="instructorList"></tbody>
+    </table>
+    </div>
+
+    <div class="table-footer">
+    <span id="instructorRecordCount">Showing 0 instructors</span>
+    
+    </div>
+
+    </div>
+    </section>
+
+    <!-- ACTIVITY AND QUICK ACTIONS -->
+
+    <section class="bottom-grid">
+
+    <article class="panel activity-panel">
+
+    <div class="panel-title-row">
+    <div>
+    <h3>Recent activity</h3>
+    <p>Latest actions in this session</p>
+    </div>
+    <span class="subtle-icon"><i class="fa-solid fa-clock-rotate-left"></i></span>
+    </div>
+
+    <ul id="activityList" class="activity-list">
+    <li>
+    <span class="activity-mark"><i class="fa-solid fa-right-to-bracket"></i></span>
+    <div>
+    <strong>Dashboard opened</strong>
+    <p>You're ready to manage your school records.</p>
+    <small>Just now</small>
+    </div>
+    </li>
+    </ul>
+
+    </article>
+
+    <article class="panel shortcuts-panel">
+
+    <div class="panel-title-row">
+    <div>
+    <h3>Quick actions</h3>
+    <p>Jump to a common task</p>
+    </div>
+    <span class="subtle-icon"><i class="fa-solid fa-bolt"></i></span>
+    </div>
+
+    <a href="#studentManagement" class="shortcut-link">
+    <span class="shortcut-icon"><i class="fa-solid fa-user-plus"></i></span>
+    <span>
+    <strong>Add a student</strong>
+    <small>Create a new student record</small>
+    </span>
+    <i class="fa-solid fa-chevron-right"></i>
+    </a>
+
+    <a href="#instructorManagement" class="shortcut-link">
+    <span class="shortcut-icon"><i class="fa-solid fa-chalkboard-user"></i></span>
+    <span>
+    <strong>Add an instructor</strong>
+    <small>Create a new instructor record</small>
+    </span>
+    <i class="fa-solid fa-chevron-right"></i>
+    </a>
+
+    <a href="../courses/Course.html" class="shortcut-link">
+    <span class="shortcut-icon"><i class="fa-solid fa-book-open"></i></span>
+    <span>
+    <strong>Manage courses</strong>
+    <small>View your course list</small>
+    </span>
+    <i class="fa-solid fa-chevron-right"></i>
+    </a>
+
+    </article>
+    </section>
+
+    <footer class="page-footer">
+    © <span id="footerYear"></span> Ifexa Academy School Management System
+    </footer>
+
+    </main>
+    </div>
+
+    <!-- EDIT ADMIN PROFILE -->
+
+    <section class="Edit" id="Edit" aria-label="Edit admin profile">
+
+    <form id="profileForm">
+
+    <div class="edit-heading">
+    <div>
+    <p class="eyebrow">ACCOUNT SETTINGS</p>
+    <h2>Edit profile</h2>
+    </div>
+
+    <button type="button" class="close-edit" onclick="closeEdit()" aria-label="Close">
+    <i class="fa-solid fa-xmark"></i>
+    </button>
+    </div>
+
+    <label>
+    Profile photo
+    <input type="file" id="profileImage" accept="image/*">
+    </label>
+
+    <label>
+    Full name
+    <input type="text" id="fullName" required>
+    </label>
+
+    <label>
+    Username
+    <input type="text" id="username" required>
+    </label>
+
+    <label>
+    Email address
+    <input type="email" id="email" required>
+    </label>
+
+    <label>
+    Phone number
+    <input type="tel" id="phone">
+    </label>
+
+    <label>
+    Department
+    <input type="text" id="department" required>
+    </label>
+
+    <label>
+    Role
+    <input type="text" id="role" required>
+    </label>
+
+    <label>
+    Bio
+    <textarea id="bio" rows="3"></textarea>
+    </label>
+
+    <button type="submit" class="Save">
+    <i class="fa-solid fa-floppy-disk"></i> Save changes
+    </button>
+
+    </form>
+    </section>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="../../js/admin.js"></script>
+
+    </body>
+    </html>

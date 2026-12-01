@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Announcements | Instructor | IFEXA Academy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <link rel="stylesheet" href="/css/instructor-dashboard.css">
+</head>
+<body>
+
+<div class="dashboard-layout">
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <aside class="sidebar" id="sidebar">
+        <button type="button" class="sidebar-close" id="sidebarClose" aria-label="Close sidebar">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <div class="logo">
+            <a class="brand" href="/instructor/">
+                <img src="/images/Top_Left-removebg-preview.png" alt="IFEXA Academy Logo">
+            </a>
+        </div>
+
+        <div class="logo-badge"><small>Learn. Grow. Succeed.</small></div>
+        <p class="nav-label">WORKSPACE</p>
+
+        <nav class="sidebar-nav" aria-label="Main navigation">
+            <a href="/instructor/" class="nav-link"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
+            <a href="/instructor/courses/" class="nav-link"><i class="fa-solid fa-book-open"></i><span>My Courses</span></a>
+            <a href="/instructor/students/" class="nav-link"><i class="fa-solid fa-users"></i><span>Students</span></a>
+            <a href="/instructor/assignments/" class="nav-link"><i class="fa-solid fa-clipboard-list"></i><span>Assignments</span></a>
+            <a href="/instructor/announcements/" class="nav-link active"><i class="fa-solid fa-bell"></i><span>Announcements</span></a>
+        </nav>
+
+        <div class="sidebar-help">
+            <span class="help-icon"><i class="fa-regular fa-circle-question"></i></span>
+            <strong>Need help?</strong>
+            <p>Manage your teaching workspace with ease.</p>
+            <a href="mailto:ifexatechnologies@gmail.com">Contact support <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+        </div>
+
+        <div class="Sidebar_down">
+            <a href="#logout" class="nav-link logout-link"><i class="fa-solid fa-right-from-bracket"></i><span>Log out</span></a>
+        </div>
+        <div class="sidebar-footer">© 2026 Ifexa Academy</div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <button type="button" class="hamburger" id="hamburger" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <label class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="search" id="announcementSearch" placeholder="Search announcements..." aria-label="Search announcements">
+            </label>
+
+            <div class="topbar-user">
+                <button type="button" class="notification-button" aria-label="Notifications">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="notification-dot" style="display:none;"></span>
+                </button>
+                <div class="topbar-profile-trigger profile">
+                    <span class="topbar-avatar-initials profile-avatar">IN</span>
+                    <div class="topbar-user-info">
+                        <strong id="topbarInstructorName">Loading...</strong>
+                        <small id="topbarInstructorRole">Instructor</small>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="instructor-page-body">
+
+            <section class="stats-grid announcement-stats">
+                <article class="stat-card blue-card">
+                    <i class="fa-solid fa-bullhorn stat-icon"></i>
+                    <p>Total Announcements</p>
+                    <h2 id="totalAnnouncementsCount">0</h2>
+                </article>
+                <article class="stat-card green-card">
+                    <i class="fa-solid fa-calendar-check stat-icon"></i>
+                    <p>This Month</p>
+                    <h2 id="thisMonthCount">0</h2>
+                </article>
+                <article class="stat-card purple-card">
+                    <i class="fa-solid fa-users stat-icon"></i>
+                    <p>Students Reached</p>
+                    <h2 id="studentsReachedCount">0</h2>
+                </article>
+                <article class="stat-card orange-card">
+                    <i class="fa-solid fa-clock stat-icon"></i>
+                    <p>Recent Posts (7d)</p>
+                    <h2 id="recentPostsCount">0</h2>
+                </article>
+            </section>
+
+            <section class="panel">
+                <div class="page-toolbar">
+                    <div>
+                        <h2 style="font-size:17px;font-weight:800;color:var(--text);">Announcements</h2>
+                        <p style="font-size:12.5px;color:var(--muted);">Post updates and notices directly to students in your courses.</p>
+                    </div>
+                    <div class="toolbar-filters" style="justify-content:flex-end;">
+                        <select id="announcementFilter" class="toolbar-select" aria-label="Filter announcements by category">
+                            <option value="all">All Categories</option>
+                            <option value="general">General</option>
+                            <option value="course">Course Update</option>
+                            <option value="important">Important</option>
+                        </select>
+                        <button type="button" class="primary-button create-announcement-btn">
+                            <i class="fa-solid fa-plus"></i> Create Announcement
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="instructor-cards-grid" id="announcementsGrid">
+                <p class="dashboard-loading">Loading announcements...</p>
+            </section>
+
+        </div>
+    </main>
+</div>
+
+<script src="/js/activity-log.js"></script>
+<script src="/js/announcements.js"></script>
+<script src="/js/instructor-shell.js"></script>
+</body>
+</html>

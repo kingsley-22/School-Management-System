@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignments | Instructor | IFEXA Academy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <link rel="stylesheet" href="/css/instructor-dashboard.css">
+</head>
+<body>
+
+<div class="dashboard-layout">
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <aside class="sidebar" id="sidebar">
+        <button type="button" class="sidebar-close" id="sidebarClose" aria-label="Close sidebar">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <div class="logo">
+            <a class="brand" href="/instructor/">
+                <img src="/images/Top_Left-removebg-preview.png" alt="IFEXA Academy Logo">
+            </a>
+        </div>
+
+        <div class="logo-badge"><small>Learn. Grow. Succeed.</small></div>
+        <p class="nav-label">WORKSPACE</p>
+
+        <nav class="sidebar-nav" aria-label="Main navigation">
+            <a href="/instructor/" class="nav-link"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
+            <a href="/instructor/courses/" class="nav-link"><i class="fa-solid fa-book-open"></i><span>My Courses</span></a>
+            <a href="/instructor/students/" class="nav-link"><i class="fa-solid fa-users"></i><span>Students</span></a>
+            <a href="/instructor/assignments/" class="nav-link active"><i class="fa-solid fa-clipboard-list"></i><span>Assignments</span></a>
+            <a href="/instructor/announcements/" class="nav-link"><i class="fa-solid fa-bell"></i><span>Announcements</span></a>
+        </nav>
+
+        <div class="sidebar-help">
+            <span class="help-icon"><i class="fa-regular fa-circle-question"></i></span>
+            <strong>Need help?</strong>
+            <p>Manage your teaching workspace with ease.</p>
+            <a href="mailto:ifexatechnologies@gmail.com">Contact support <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+        </div>
+
+        <div class="Sidebar_down">
+            <a href="#logout" class="nav-link logout-link"><i class="fa-solid fa-right-from-bracket"></i><span>Log out</span></a>
+        </div>
+        <div class="sidebar-footer">© 2026 Ifexa Academy</div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <button type="button" class="hamburger" id="hamburger" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <label class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="search" id="assignmentSearch" placeholder="Search assignments by title, ID, or course..." aria-label="Search assignments">
+            </label>
+
+            <div class="topbar-user">
+                <button type="button" class="notification-button" aria-label="Notifications">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="notification-dot" style="display:none;"></span>
+                </button>
+                <div class="topbar-profile-trigger profile">
+                    <span class="topbar-avatar-initials profile-avatar">IN</span>
+                    <div class="topbar-user-info">
+                        <strong id="topbarInstructorName">Loading...</strong>
+                        <small id="topbarInstructorRole">Instructor</small>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="instructor-page-body">
+
+            <section class="stats-grid assignment-stats">
+                <article class="stat-card blue-card">
+                    <i class="fa-solid fa-clipboard-list stat-icon"></i>
+                    <p>Total Assignments</p>
+                    <h2>0</h2>
+                </article>
+                <article class="stat-card green-card">
+                    <i class="fa-solid fa-clock stat-icon"></i>
+                    <p>Active Assignments</p>
+                    <h2>0</h2>
+                </article>
+                <article class="stat-card purple-card">
+                    <i class="fa-solid fa-circle-check stat-icon"></i>
+                    <p>Completed</p>
+                    <h2>0</h2>
+                </article>
+                <article class="stat-card orange-card">
+                    <i class="fa-solid fa-file-arrow-up stat-icon"></i>
+                    <p>Total Submissions</p>
+                    <h2>0</h2>
+                </article>
+            </section>
+
+            <section class="panel">
+                <div class="page-toolbar" style="margin-bottom:16px;">
+                    <div>
+                        <h2 style="font-size:17px;font-weight:800;color:var(--text);">Course Assignments</h2>
+                        <p style="font-size:12.5px;color:var(--muted);">Create assignments, review student submissions, and record grades.</p>
+                    </div>
+                    <div class="toolbar-filters" style="justify-content:flex-end;">
+                        <select id="assignmentFilter" class="toolbar-select" aria-label="Filter assignments by course">
+                            <option value="all">All Courses</option>
+                        </select>
+                        <button type="button" class="primary-button create-assignment-btn">
+                            <i class="fa-solid fa-plus"></i> Create Assignment
+                        </button>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table class="academy-table" id="assignmentsTable">
+                        <thead>
+                            <tr>
+                                <th>Assignment</th>
+                                <th>Course</th>
+                                <th>Due Date</th>
+                                <th>Submissions</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td colspan="6" style="text-align:center;padding:24px;color:var(--muted);">Loading assignments...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+        </div>
+    </main>
+</div>
+
+<!-- CREATE ASSIGNMENT MODAL -->
+<div class="academy-modal" id="assignmentModal">
+    <div class="academy-modal-box">
+        <div class="academy-modal-header">
+            <h3>Create Assignment</h3>
+            <button type="button" class="academy-modal-close" id="closeModal"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <form id="assignmentForm">
+            <div class="academy-form-group">
+                <label for="assignmentTitle">Assignment Title</label>
+                <input type="text" id="assignmentTitle" placeholder="e.g. Build a REST API" required>
+            </div>
+            <div class="academy-form-group">
+                <label for="assignmentCourse">Course</label>
+                <select id="assignmentCourse" required>
+                    <option value="">Select Course</option>
+                </select>
+            </div>
+            <div class="academy-form-group">
+                <label for="assignmentDescription">Instructions</label>
+                <textarea id="assignmentDescription" placeholder="Provide assignment details and submission criteria..." required></textarea>
+            </div>
+            <div class="academy-form-group">
+                <label for="assignmentDueDate">Due Date</label>
+                <input type="date" id="assignmentDueDate" required>
+            </div>
+            <div class="academy-form-group">
+                <label for="assignmentScore">Max Score</label>
+                <input type="number" id="assignmentScore" min="1" value="100" required>
+            </div>
+            <div class="academy-modal-actions">
+                <button type="button" class="btn-secondary" id="cancelModal">Cancel</button>
+                <button type="submit" class="primary-button">Create Assignment</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- EDIT ASSIGNMENT MODAL -->
+<div class="academy-modal" id="editAssignmentModal">
+    <div class="academy-modal-box">
+        <div class="academy-modal-header">
+            <h3>Edit Assignment</h3>
+            <button type="button" class="academy-modal-close" id="closeEditModal"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <form id="editAssignmentForm">
+            <div class="academy-form-group">
+                <label for="editAssignmentTitle">Assignment Title</label>
+                <input type="text" id="editAssignmentTitle" required>
+            </div>
+            <div class="academy-form-group">
+                <label for="editAssignmentCourse">Course</label>
+                <select id="editAssignmentCourse" required>
+                    <option value="">Select Course</option>
+                </select>
+            </div>
+            <div class="academy-form-group">
+                <label for="editAssignmentDescription">Instructions</label>
+                <textarea id="editAssignmentDescription" required></textarea>
+            </div>
+            <div class="academy-form-group">
+                <label for="editAssignmentDueDate">Due Date</label>
+                <input type="date" id="editAssignmentDueDate" required>
+            </div>
+            <div class="academy-form-group">
+                <label for="editAssignmentScore">Max Score</label>
+                <input type="number" id="editAssignmentScore" min="1" required>
+            </div>
+            <div class="academy-modal-actions">
+                <button type="button" class="btn-secondary" id="cancelEditModal">Cancel</button>
+                <button type="submit" class="primary-button">Save Changes</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="/js/activity-log.js"></script>
+<script src="/js/assignments.js"></script>
+<script src="/js/instructor-shell.js"></script>
+<script src="/js/stat-sync.js"></script>
+</body>
+</html>

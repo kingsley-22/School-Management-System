@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard | IFEXA Academy</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <!-- Dashboard CSS -->
+    <link rel="stylesheet" href="../../css/dashboard.css">
+</head>
+<body>
+
+
+<!-- DASHBOARD LAYOUT -->
+<div class="dashboard-layout">
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <button type="button" class="sidebar-close" id="sidebarClose" aria-label="Close sidebar">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <div class="logo">
+            <a class="brand" href="../../pages/home/home.html">
+                <img src="../../images/Top_Left-removebg-preview.png"
+                     alt="IFEXA Academy Logo">
+            </a>
+        </div>
+
+        <div class="logo-badge">
+            <small>Learn. Grow. Succeed.</small>
+        </div>
+
+        <p class="nav-label">WORKSPACE</p>
+
+        <nav class="sidebar-nav" aria-label="Main navigation">
+
+            <a href="#dashboard" class="nav-link active">
+                <i class="fa-solid fa-house"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="#courses" class="nav-link">
+                <i class="fa-solid fa-book-open"></i>
+                <span>My Courses</span>
+            </a>
+
+            <a href="#assignments" class="nav-link">
+                <i class="fa-solid fa-clipboard-list"></i>
+                <span>Assignments</span>
+                <b class="notification" id="sidebarAssignmentBadge" hidden>0</b>
+            </a>
+
+            <a href="#grades" class="nav-link">
+                <i class="fa-solid fa-chart-column"></i>
+                <span>Grades</span>
+            </a>
+
+            <a href="#messages" class="nav-link">
+                <i class="fa-solid fa-comments"></i>
+                <span>Messages</span>
+            </a>
+
+            <a href="#announcements" class="nav-link">
+                <i class="fa-solid fa-bell"></i>
+                <span>Announcements</span>
+            </a>
+
+            <a href="#profile" class="nav-link">
+                <i class="fa-solid fa-user"></i>
+                <span>Profile</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-help">
+            <span class="help-icon"><i class="fa-regular fa-circle-question"></i></span>
+            <strong>Need help?</strong>
+            <p>Manage your learning workspace with ease.</p>
+            <a href="mailto:ifexatechnologies@gmail.com">
+                Contact support <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+        </div>
+
+        <div class="Sidebar_down">
+            <a href="#logout" class="nav-link logout-link">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Log out</span>
+            </a>
+        </div>
+
+        <div class="sidebar-footer">© 2026 Ifexa Academy</div>
+
+    </aside>
+
+
+<!-- MAIN CONTENT  -->
+
+<main class="main-content">
+
+<!-- TOPBAR -->
+<header class="topbar">
+
+    <!-- MOBILE HAMBURGER BUTTON -->
+    <button
+        type="button"
+        class="hamburger"
+        id="hamburger"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="sidebar">
+        <i class="fa-solid fa-bars"></i>
+    </button>
+
+
+    <!-- SEARCH BAR -->
+    <label class="search-box"><i class="fa-solid fa-magnifying-glass"></i>
+    <input type="search" id="courseSearch" placeholder="Search for courses, assignments, or anything..." aria-label="Search courses and assignments"></label>
+
+            <!-- USER PROFILE -->
+            <div class="topbar-user">
+
+                <!-- NOTIFICATIONS -->
+                <div class="notification-container">
+
+                    <button
+                        type="button"
+                        class="notification-button"
+                        id="notificationBell"
+                        aria-label="Notifications"
+                        aria-expanded="false"
+                        aria-controls="notificationPanel">
+
+                        <i class="fa-regular fa-bell"></i>
+                        <span id="notificationBadge" hidden>0</span>
+                    </button>
+
+                    <!-- Notification panel created by JavaScript -->
+
+                </div>
+
+                <img
+                    src="../../image/female.jpg"
+                    alt="Student profile"
+                    class="topbar-avatar"
+                    id="topbarAvatar">
+
+                <div class="topbar-user-info">
+                    <strong id="topbarStudentName">Loading...</strong>
+                    <small id="topbarStudentRole">Student</small>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- =====================================
+             DASHBOARD GRID
+        ====================================== -->
+        <div class="dashboard-grid">
+
+            <!-- CENTER COLUMN -->
+            <section class="dashboard-center">
+
+                <!-- WELCOME BANNER -->
+                <section class="welcome-banner" id="dashboard">
+
+                    <p id="welcomeGreeting">Welcome back,</p>
+
+                    <h1 id="welcomeStudentName">Loading profile...</h1>
+
+                    <p>
+                        Keep going! You're doing great on your
+                        learning journey.
+                    </p>
+
+                    <a href="#courses" class="primary-button">
+                        View My Courses
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                </section>
+
+
+                <!-- STATISTICS -->
+                <section class="stats-grid student-stats-3">
+
+                    <article class="stat-card blue-card">
+                        <i class="fa-solid fa-graduation-cap stat-icon"></i>
+                        <p>Enrolled Courses</p>
+                        <h2 id="statEnrolledCourses">—</h2>
+                        <a href="#courses">View all →</a>
+                    </article>
+
+                    <article class="stat-card green-card">
+                        <i class="fa-solid fa-file-lines stat-icon"></i>
+                        <p>Assignments Due</p>
+                        <h2 id="statAssignmentsDue">—</h2>
+                        <a href="#assignments">View all →</a>
+                    </article>
+
+                    <article class="stat-card purple-card">
+                        <i class="fa-solid fa-trophy stat-icon"></i>
+                        <p>Overall Progress</p>
+                        <h2 id="statOverallProgress">—</h2>
+
+                        <div class="progress-track">
+                            <span id="statProgressFill" style="width: 0%"></span>
+                        </div>
+                    </article>
+
+                </section>
+
+
+                <!-- MY COURSES -->
+                <section class="panel courses-panel" id="courses">
+
+                    <div class="panel-heading">
+                        <h2>My Courses</h2>
+                        <a href="#courses">View All Courses →</a>
+                    </div>
+
+                    <div class="course-grid" id="coursesGrid">
+                        <p class="dashboard-loading">Loading courses...</p>
+                    </div>
+                </section>
+
+
+                <!-- LOWER WIDGETS -->
+                <div class="lower-grid">
+
+                    <!-- PROGRESS OVERVIEW -->
+                    <section class="panel" id="grades">
+
+                        <div class="panel-heading">
+                            <h2>Progress Overview</h2>
+                            <a href="#grades">View Details →</a>
+                        </div>
+
+                        <div class="progress-summary">
+
+                            <div class="progress-circle">
+                                <div>
+                                    <strong id="gradesOverallProgress">—</strong>
+                                    <small>Overall Progress</small>
+                                </div>
+                            </div>
+
+                            <div class="skill-list" id="gradesSkillList">
+                                <p class="dashboard-loading">Loading grades...</p>
+                            </div>
+
+                        </div>
+                    </section>
+
+
+                    <!-- RECENT ASSIGNMENTS -->
+                    <section class="panel" id="assignments">
+
+                        <div class="panel-heading">
+                            <h2>Recent Assignments</h2>
+                            <a href="#assignments">View All →</a>
+                        </div>
+
+                        <div id="assignmentsList">
+                            <p class="dashboard-loading">Loading assignments...</p>
+                        </div>
+
+                    </section>
+
+                </div>
+
+            </section>
+
+
+            <!-- =====================================
+                 RIGHT COLUMN
+            ====================================== -->
+            <aside class="dashboard-right">
+
+                <!-- STUDENT PROFILE -->
+                <section class="panel profile-card" id="profile">
+
+                    <img
+                        src="../../image/female.jpg"
+                        alt="Student profile avatar"
+                        class="profile-avatar"
+                        id="profileAvatar">
+
+                    <h2 id="profileFullName">Loading profile...</h2>
+                    <p id="profileRole">Student</p>
+
+                    <span class="active-status" id="profileStatus">● Loading...</span>
+
+                    <div class="profile-details" id="profileDetails">
+
+                        <p>
+                            <span>Student ID</span>
+                            <strong id="profileStudentId">Loading...</strong>
+                        </p>
+
+                        <p>
+                            <span>Email</span>
+                            <strong id="profileEmail">Loading...</strong>
+                        </p>
+
+                        <p>
+                            <span>Course</span>
+                            <strong id="profileCourse">Loading...</strong>
+                        </p>
+
+                        <p>
+                            <span>Joined</span>
+                            <strong id="profileJoined">Loading...</strong>
+                        </p>
+
+                    </div>
+
+                </section>
+
+
+                <!-- QUICK ACTIONS -->
+                <section class="panel" id="messages">
+
+                    <div class="panel-heading">
+                        <h2>Quick Actions</h2>
+                    </div>
+
+                    <div class="quick-actions">
+
+                        <a href="#assignments">
+                            <i class="fa-solid fa-file-lines"></i>
+                            <span>Submit Assignment</span>
+                        </a>
+
+                        <a href="#grades">
+                            <i class="fa-solid fa-chart-column"></i>
+                            <span>View Grades</span>
+                        </a>
+
+                    </div>
+
+                </section>
+
+
+                <!-- UPCOMING DEADLINES -->
+                <section class="panel" id="deadlines">
+
+                    <div class="panel-heading">
+                        <h2>Upcoming Deadlines</h2>
+                        <a href="#deadlines">View All →</a>
+                    </div>
+
+                    <div id="deadlinesList">
+                        <p class="dashboard-loading">Loading deadlines...</p>
+                    </div>
+
+                </section>
+
+
+                <!-- ANNOUNCEMENTS -->
+                <section class="panel" id="announcements">
+
+                    <div class="panel-heading">
+                        <h2>Latest Announcement</h2>
+                    </div>
+
+                    <div id="announcementContent">
+                        <p class="dashboard-loading">Loading announcement...</p>
+                    </div>
+
+                </section>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+</div>
+
+<!-- DASHBOARD JAVASCRIPT -->
+<script src="../../js/dashboard.js" defer></script>
+
+</body>
+</html>
